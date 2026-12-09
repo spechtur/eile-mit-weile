@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c7d200">
+<title>Eile mit Weile – andersrum</title>
+<style>
+:root{
+  --bg:#c7d200; --fg:#2b2b2b;
+  --sans:'DejaVu Sans','Verdana','Tahoma',sans-serif;
+  --serif:'DejaVu Serif',Georgia,'Times New Roman',serif;
+  --c-wahrheit:#23b2c6; --c-pflicht:#ed6a69; --c-wahl:#fbb900; --c-wechsel:#6169af; --c-begegnung:#167a8c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);
+  transition:background .55s ease,color .55s ease;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;
+  padding:max(1.2rem,env(safe-area-inset-top)) max(1.2rem,env(safe-area-inset-right)) max(1.4rem,env(safe-area-inset-bottom)) max(1.2rem,env(safe-area-inset-left))}
+.stage{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;padding:1rem 0}
+.logo{display:flex;align-items:baseline;font-size:1.5rem}
+.logo .ph{font-family:Georgia,serif;font-style:italic;font-weight:700}
+.logo .gr{font-family:var(--sans);font-variant:small-caps;font-weight:300;letter-spacing:.03em}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(.75rem,2.6vw,1.05rem);opacity:.8}
+.title{font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;
+  font-size:clamp(2.6rem,13vw,7rem);text-wrap:balance;align-self:flex-start;border-bottom:.07em solid var(--fg);padding-bottom:.08em}
+.lead{font-family:var(--serif);font-style:italic;line-height:1.3;font-size:clamp(1.1rem,4.6vw,1.8rem);max-width:80vw;text-wrap:balance}
+.btn{font:800 clamp(1rem,4.4vw,1.6rem) var(--sans);text-transform:uppercase;letter-spacing:.08em;
+  padding:.8em 1.4em;border:.14em solid var(--fg);border-radius:.45em;background:var(--fg);color:var(--bg);cursor:pointer;
+  transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:.2em solid var(--fg);outline-offset:.2em}
+.btn.alt{background:transparent;color:var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg);opacity:.75;border-color:transparent}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.actions .btn{flex:1 1 12rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:800 .95rem var(--sans);text-transform:uppercase;letter-spacing:.08em;padding:.55em 1em;border:.14em solid var(--fg);
+  border-radius:99px;background:transparent;color:var(--fg);cursor:pointer}
+.chip.on{background:var(--fg);color:var(--bg)}
+.band{position:fixed;left:0;right:0;bottom:0;height:max(8px,1.4vh);display:flex}
+.band i{flex:1}
+.num{border:.14em solid var(--fg);border-radius:.4em;padding:.15em .55em;letter-spacing:.06em;font-weight:800;display:inline-block;min-width:2.4em;text-align:center}
+.head{display:flex;align-items:center;gap:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.85rem,3vw,1.1rem);padding-right:3.6rem}
+.head .count{margin-left:auto;opacity:.65;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.bar{width:max(14vw,4rem);height:max(1.1vh,8px);border-radius:99px;background:var(--fg)}
+.lead.sub{font-size:clamp(1.5rem,7vw,3rem);margin-top:-.6rem}
+#s-rules .stage{justify-content:flex-start;padding-top:2.6rem}
+.big{font-weight:800;line-height:1.12;letter-spacing:-.012em;text-wrap:balance;font-size:clamp(1.6rem,7.4vw,4.2rem);animation:rise .45s ease both}
+.big.l{font-size:clamp(1.4rem,6vw,3.4rem)} .big.xl{font-size:clamp(1.25rem,5.2vw,2.9rem)}
+.note{font-family:var(--serif);font-style:italic;line-height:1.28;font-size:clamp(1.05rem,4.2vw,1.7rem);text-wrap:balance;max-width:44rem}
+.tag{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(2vh)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Spiel-Screen */
+.dice{display:flex;gap:min(6vw,2.5rem);justify-content:center;align-items:center;padding:.4rem 0}
+.die{width:min(30vw,9.5rem);aspect-ratio:1;border:.32rem solid #1c1c1c;border-radius:22%;background:#fff;
+  display:block;cursor:pointer;transition:transform .12s}
+.die svg{display:block;width:100%;height:100%}
+.die.rolling{transform:rotate(-8deg) scale(.96)}
+.die.rolling:nth-child(2){transform:rotate(9deg) scale(.96)}
+.hint{text-align:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.tile{border:.14em solid #1c1c1c;border-radius:.6em;padding:.75em .8em;cursor:pointer;color:#1c1c1c;text-align:left;
+  display:flex;align-items:center;gap:.7em;font:800 clamp(.95rem,4vw,1.35rem) var(--sans);text-transform:uppercase;letter-spacing:.06em;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)} .tile:active{transform:translateY(1px)}
+.tile .sym{font-size:1.7em;line-height:1;width:1.25em;text-align:center}
+.tile.dark{color:#fff;border-color:#1c1c1c}
+.tile.wide{grid-column:1/-1}
+.t-wahrheit{background:var(--c-wahrheit)} .t-pflicht{background:var(--c-pflicht)} .t-wahl{background:var(--c-wahl)}
+.t-wechsel{background:var(--c-wechsel)} .t-begegnung{background:var(--c-begegnung)}
+.foot{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.foot .btn{flex:1 1 12rem}
+
+/* Regeln */
+.rules{list-style:none;display:flex;flex-direction:column;gap:.9rem;max-width:46rem}
+.rules li{display:flex;gap:.9rem;align-items:flex-start;line-height:1.35;font-size:clamp(1rem,3.8vw,1.25rem);
+  padding-bottom:.9rem;border-bottom:2px solid color-mix(in srgb,var(--fg) 25%,transparent)}
+.rules li .num{flex:0 0 auto;font-size:.85em}
+.rules b{font-weight:800}
+
+.fs{position:fixed;top:max(.9rem,env(safe-area-inset-top));right:max(.9rem,env(safe-area-inset-right));width:3.2rem;height:3.2rem;
+  border:.14em solid var(--fg);border-radius:.6rem;background:transparent;color:var(--fg);font-size:1.4rem;cursor:pointer;z-index:5;transition:opacity .4s}
+body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
+
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  .screen{padding:2.2rem 4vw}
+  .btn{font-size:clamp(.9rem,1.2vw,1.4rem);padding:.75em 1.3em}
+  .title{font-size:min(7vw,13vh)}
+  .lead{font-size:min(2.4vw,4vh)}
+  .big{font-size:clamp(2rem,min(4.6vw,9vh),5rem)} .big.l{font-size:clamp(1.8rem,min(3.9vw,7.8vh),4.2rem)} .big.xl{font-size:clamp(1.6rem,min(3.3vw,6.6vh),3.6rem)}
+  .note{font-size:min(2vw,3.6vh)}
+  .actions,.foot{max-width:52rem}
+  .die{width:min(11vw,22vh)}
+  .tiles{grid-template-columns:repeat(5,1fr);max-width:none}
+  .tile{flex-direction:column;text-align:center;padding:1em .5em;font-size:clamp(.9rem,1.25vw,1.3rem)}
+  .tile.wide{grid-column:auto}
+  .playstage{max-width:72rem;width:100%;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<button class="fs" id="fs" title="Vollbild (F)" aria-label="Vollbild">⛶</button>
+
+<!-- START -->
+<section class="screen" id="s-start">
+  <div class="logo"><span class="ph">ph</span><span class="gr">GR</span></div>
+  <div class="stage">
+    <div class="kicker" id="startKicker">Ein Spiel für Begegnungen</div>
+    <h1 class="title">Eile mit Weile</h1>
+    <p class="lead sub">– andersrum</p>
+    <p class="lead" id="startLead">Wer auf jemanden trifft, schickt ihn nicht nach Hause, sondern macht ihm ein Kompliment.</p>
+    <div class="chips" id="setChips" hidden></div>
+    <p class="note" id="loadErr" hidden></p>
+  </div>
+  <div class="actions" style="margin-bottom:1.6rem">
+    <button class="btn" id="btnGo">Los geht’s →</button>
+    <button class="btn alt" id="btnRules">Spielregeln</button>
+  </div>
+  <div class="band"><i style="background:var(--c-wahrheit)"></i><i style="background:var(--c-pflicht)"></i><i style="background:var(--c-wahl)"></i><i style="background:var(--c-wechsel)"></i><i style="background:var(--c-begegnung)"></i></div>
+</section>
+
+<!-- SPIEL -->
+<section class="screen" id="s-play" hidden>
+  <div class="head"><span class="num">⚂</span><span>Am Zug</span><span class="count" id="setName"></span></div>
+  <div class="stage playstage">
+    <div class="dice" id="dice"></div>
+    <button class="btn" id="btnRoll" style="align-self:center;min-width:min(70vw,22rem)">Würfeln</button>
+    <p class="note hint" id="rollHint" style="align-self:center">Würfle mit beiden Würfeln und wähle einen davon.</p>
+    <div class="kicker" style="margin-top:.4rem">Wo bist du gelandet?</div>
+    <div class="tiles">
+      <button class="tile t-wahrheit" data-cat="wahrheit"><span class="sym">?</span>Wahrheit</button>
+      <button class="tile t-pflicht" data-cat="pflicht"><span class="sym">!</span>Pflicht</button>
+      <button class="tile t-wahl" data-cat="wahl"><span class="sym">★</span>Wahl</button>
+      <button class="tile t-wechsel dark" data-cat="wechsel"><span class="sym">⇄</span>Wechsel</button>
+      <button class="tile t-begegnung dark wide" data-cat="begegnung"><span class="sym">♥</span>Begegnung</button>
+    </div>
+  </div>
+  <div class="foot"><button class="btn ghost" id="btnPlayRules">Regeln</button><button class="btn ghost" id="btnHome">← Start</button></div>
+</section>
+
+<!-- WAHL -->
+<section class="screen" id="s-wahl" hidden>
+  <div class="head"><span class="num">★</span><span>Wahl</span></div>
+  <div class="stage">
+    <div class="bar"></div>
+    <div class="big">Du hast die Wahl.</div>
+    <p class="note">Wahrheit oder Pflicht – du entscheidest.</p>
+  </div>
+  <div class="foot">
+    <button class="btn" data-pick="wahrheit">? Wahrheit</button>
+    <button class="btn" data-pick="pflicht">! Pflicht</button>
+    <button class="btn ghost" data-back>← Zurück</button>
+  </div>
+</section>
+
+<!-- KARTE -->
+<section class="screen" id="s-card" hidden>
+  <div class="head"><span class="num" id="cSym">?</span><span id="cCat">Wahrheit</span><span class="count" id="cCount"></span></div>
+  <div class="stage" id="cStage">
+    <div class="bar"></div>
+    <div class="kicker" id="cKicker" hidden></div>
+    <div class="big" id="cText"></div>
+    <p class="note" id="cNote" hidden></p>
+    <div class="tag" id="cTag" hidden></div>
+  </div>
+  <div class="foot">
+    <button class="btn" id="btnDone">Fertig →</button>
+    <button class="btn alt" id="btnOther" hidden>Andere Karte</button>
+  </div>
+</section>
+
+<!-- REGELN -->
+<section class="screen" id="s-rules" hidden>
+  <div class="head"><span class="num">§</span><span>Spielregeln</span></div>
+  <div class="stage">
+    <ol class="rules">
+      <li><span class="num">01</span><span>Alle stellen ihre Figur auf ein <b>freies weisses Feld</b>. Es gibt keinen Start und kein Ziel.</span></li>
+      <li><span class="num">02</span><span>Würfle mit <b>zwei Würfeln</b> und <b>wähle einen</b> davon. Gezogen wird im Uhrzeigersinn.</span></li>
+      <li><span class="num">03</span><span>Landest du auf einem Feld, auf dem schon jemand steht: <b>Begegnung!</b> Mach der Person ein Kompliment zu einem konkreten Moment. <b>Beide bekommen einen Punkt.</b> Das Symbol des Feldes entfällt.</span></li>
+      <li><span class="num">04</span><span>Sonst gilt das Symbol des Feldes: <b>? Wahrheit</b>, <b>! Pflicht</b>, <b>★ Wahl</b> (du wählst Wahrheit oder Pflicht) oder <b>⇄ Wechsel</b>. Tippe das Symbol hier an.</span></li>
+      <li><span class="num">05</span><span><b>Treppe:</b> Kommst du am dunklen Feld ▼ am Ende eines Arms vorbei, darfst du die Treppe zur <b>Begegnungszone</b> in der Mitte nehmen. Überzählige Augen verfallen dort.</span></li>
+      <li><span class="num">06</span><span><b>Begegnungszone:</b> Steht dort schon jemand, wählst du eine Person und machst ihr ein Kompliment – beide bekommen einen Punkt. Im nächsten Zug verlässt du die Mitte über eine beliebige Treppe.</span></li>
+      <li><span class="num">07</span><span><b>Wechsel:</b> Nimm Figur und Punktekarte und zieh im Uhrzeigersinn an den nächsten Tisch – aufs gleiche Feld. Stehen dort schon fünf? Dann ein Tisch weiter.</span></li>
+      <li><span class="num">08</span><span>Gespielt wird, bis die Zeit um ist. Ein Handy pro Tisch reicht.</span></li>
+    </ol>
+  </div>
+  <div class="foot"><button class="btn" data-back>← Zurück</button></div>
+</section>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const COL={start:['#c7d200','#2b2b2b'],play:['#c6c6c6','#1c1c1c'],wahrheit:['#23b2c6','#1c1c1c'],pflicht:['#ed6a69','#1c1c1c'],
+  wahl:['#fbb900','#1c1c1c'],wechsel:['#6169af','#ffffff'],begegnung:['#167a8c','#ffffff'],rules:['#3a3a3a','#ffffff']};
+const META={wahrheit:{sym:'?',name:'Wahrheit'},pflicht:{sym:'!',name:'Pflicht'},wechsel:{sym:'⇄',name:'Wechsel'},begegnung:{sym:'♥',name:'Begegnung'}};
+let SET=null, decks={}, history=['start'];
+
+function paint(key){const [b,f]=COL[key];const r=document.documentElement.style;r.setProperty('--bg',b);r.setProperty('--fg',f);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',b);}
+function show(id,color,push=true){$$('.screen').forEach(s=>s.hidden=true);$('#s-'+id).hidden=false;$('#s-'+id).scrollTop=0;paint(color||id);
+  if(push)history.push(id);}
+function back(){history.pop();const prev=history[history.length-1]||'start';show(prev,prev==='card'?lastCat:prev,false);}
+
+// Zufall
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(cat){const src=SET.cards[cat]||[];if(!src.length)return null;
+  let d=decks[cat];if(!d||d.i>=d.cards.length){d=decks[cat]={cards:shuffle(src),i:0};}
+  const card=d.cards[d.i++];return {card,pos:d.i,total:d.cards.length};}
+
+// Würfel
+const PIPS={1:[[50,50]],2:[[27,27],[73,73]],3:[[27,27],[50,50],[73,73]],4:[[27,27],[73,27],[27,73],[73,73]],
+  5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[27,25],[73,25],[27,50],[73,50],[27,75],[73,75]]};
+const dice=[0,1].map(()=>{const d=document.createElement('div');d.className='die';$('#dice').appendChild(d);return d});
+function face(d,n){d.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9.5" fill="#1c1c1c"/>`).join('')+'</svg>';
+  d.setAttribute('aria-label','Würfel: '+n)}
+face(dice[0],5);face(dice[1],2);
+let rolling=false;
+function roll(){if(rolling)return;rolling=true;const t0=performance.now();dice.forEach(d=>d.classList.add('rolling'));
+  const res=[rnd(6)+1,rnd(6)+1];
+  (function tick(){const t=performance.now()-t0;if(t<650){dice.forEach(d=>face(d,rnd(6)+1));setTimeout(tick,70);return}
+    dice.forEach((d,i)=>{face(d,res[i]);d.classList.remove('rolling')});
+    $('#rollHint').textContent=res[0]===res[1]?`Pasch: zweimal ${res[0]}.`:`${res[0]} oder ${res[1]} – du wählst.`;
+    if(navigator.vibrate)navigator.vibrate(30);rolling=false;})();}
+
+// Karte zeigen
+let lastCat='wahrheit';
+function openCard(cat,push=true){lastCat=cat;const m=META[cat];const r=draw(cat);
+  $('#cSym').textContent=m.sym;$('#cCat').textContent=m.name;
+  const k=$('#cKicker'),n=$('#cNote'),tg=$('#cTag'),tx=$('#cText');k.hidden=n.hidden=tg.hidden=true;tx.className='big';
+  $('#btnOther').hidden=!(cat==='wahrheit'||cat==='pflicht');
+  $('#cCount').textContent=r?`${r.pos} / ${r.total}`:'';
+  if(cat==='begegnung'){k.hidden=false;k.textContent='Kompliment – ein Satzanfang';tx.textContent=r?r.card.text:'';tx.classList.add('l');
+    n.hidden=false;n.textContent='Sag es der Person, auf deren Feld du gelandet bist – oder einer Person in der Begegnungszone. Beide bekommen einen Punkt.';}
+  else if(cat==='wechsel'){tx.textContent='Zieh im Uhrzeigersinn an den nächsten Tisch – aufs gleiche Feld.';tx.classList.add('l');
+    n.hidden=false;n.textContent=(r?r.card.text+' ':'')+'Stehen dort schon fünf? Dann ein Tisch weiter.';}
+  else{const t=r?r.card.text:'';tx.textContent=t;if(t.length>110)tx.classList.add('xl');else if(t.length>65)tx.classList.add('l');
+    if(r&&r.card.tag){tg.hidden=false;tg.textContent='SiKo '+r.card.tag;}}
+  tx.style.animation='none';void tx.offsetWidth;tx.style.animation='';
+  if(push)show('card',cat);else paint(cat);}
+
+// Sets laden
+const params=new URLSearchParams(location.search);
+async function loadSet(id){const res=await fetch('sets/'+id+'.json',{cache:'no-store'});if(!res.ok)throw new Error(id);
+  SET=await res.json();decks={};$('#startLead').textContent=SET.lead||$('#startLead').textContent;$('#setName').textContent=SET.title||'';
+  $$('#setChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));}
+(async()=>{try{const idx=await (await fetch('sets/index.json',{cache:'no-store'})).json();
+    const want=params.get('set');const first=(idx.find(s=>s.id===want)||idx[0]).id;
+    if(idx.length>1&&!want){const box=$('#setChips');box.hidden=false;idx.forEach(s=>{const b=document.createElement('button');b.className='chip';b.dataset.id=s.id;b.textContent=s.title;
+      b.onclick=()=>loadSet(s.id);box.appendChild(b)});}
+    await loadSet(first);}
+  catch(e){const el=$('#loadErr');el.hidden=false;el.textContent='Das Kartenset konnte nicht geladen werden. Bitte die Seite über den Link bzw. QR-Code öffnen (nicht als lokale Datei).';}})();
+
+// Bedienung
+let wake=null;async function keepAwake(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wake)keepAwake()});
+$('#btnGo').onclick=e=>{e.currentTarget.blur();if(!SET)return;keepAwake();show('play')};
+$('#btnRules').onclick=$('#btnPlayRules').onclick=e=>{e.currentTarget.blur();show('rules')};
+$('#btnHome').onclick=()=>{history=['start'];show('start',null,false)};
+$('#btnRoll').onclick=e=>{e.currentTarget.blur();roll()};
+$('#dice').onclick=roll;
+$$('.tile').forEach(t=>t.onclick=()=>{t.blur();const c=t.dataset.cat;if(c==='wahl')show('wahl');else openCard(c)});
+$$('[data-pick]').forEach(b=>b.onclick=()=>{b.blur();history.pop();openCard(b.dataset.pick)});
+$$('[data-back]').forEach(b=>b.onclick=()=>{b.blur();back()});
+$('#btnDone').onclick=e=>{e.currentTarget.blur();history=['start','play'];show('play',null,false)};
+$('#btnOther').onclick=e=>{e.currentTarget.blur();openCard(lastCat,false)};
+document.addEventListener('keydown',e=>{const cur=history[history.length-1];
+  if(e.key==='f'||e.key==='F')toggleFs();
+  else if(cur==='play'&&(e.key===' '||e.key==='Enter')){e.preventDefault();roll()}
+  else if(cur==='card'&&(e.key==='Enter'||e.key==='ArrowRight')){$('#btnDone').click()}
+  else if(e.key==='Escape'||e.key==='Backspace'){if(cur!=='start')back()}
+  else if(e.key==='Home'){$('#btnHome').click()}});
+// Vollbild
+function toggleFs(){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+  else{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}}
+$('#fs').onclick=e=>{e.currentTarget.blur();toggleFs()};
+const fsUpd=()=>$('#fs').textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'×':'⛶';
+document.addEventListener('fullscreenchange',fsUpd);document.addEventListener('webkitfullscreenchange',fsUpd);
+let idleT;const wakeUi=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),3000)};
+['mousemove','mousedown','touchstart'].forEach(ev=>document.addEventListener(ev,wakeUi,{passive:true}));wakeUi();
+})();
+</script>
+</body>
+</html>
