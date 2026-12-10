@@ -40,14 +40,22 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);
 .chip{font:800 .95rem var(--sans);text-transform:uppercase;letter-spacing:.08em;padding:.55em 1em;border:.14em solid var(--fg);
   border-radius:99px;background:transparent;color:var(--fg);cursor:pointer}
 .chip.on{background:var(--fg);color:var(--bg)}
-.rounds{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem}
-.rounds .chip{font-size:clamp(.9rem,3.6vw,1.1rem);padding:.7em 1.1em}
-.ctx{font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,3.6vw,1.2rem);opacity:.85}
+.scenstage{justify-content:flex-start;padding-top:1.6rem}
+.scenlist{display:flex;flex-direction:column;gap:.6rem;max-width:52rem}
+.scen{display:flex;gap:.9rem;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+  padding:.9em 1em;border:.14em solid var(--fg);border-radius:.6em;background:transparent;color:var(--fg);transition:transform .12s}
+.scen:hover{transform:translateY(-2px)} .scen:active{transform:translateY(1px)}
+.scen .num{flex:0 0 auto;font-size:clamp(.8rem,3vw,1rem)}
+.scen b{display:block;font:800 clamp(1rem,4.2vw,1.4rem) var(--sans);text-transform:uppercase;letter-spacing:.06em;line-height:1.2}
+.scen i{display:block;font-family:var(--serif);font-size:clamp(.95rem,3.6vw,1.15rem);line-height:1.3;opacity:.85;margin-top:.25em}
+.scen.on{background:var(--fg);color:var(--bg)} .scen.on .num{border-color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+@media (max-width:520px){#scenCount{display:none}}
 .band{position:fixed;left:0;right:0;bottom:0;height:max(8px,1.4vh);display:flex}
 .band i{flex:1}
 .num{border:.14em solid var(--fg);border-radius:.4em;padding:.15em .55em;letter-spacing:.06em;font-weight:800;display:inline-block;min-width:2.4em;text-align:center}
 .head{display:flex;align-items:center;gap:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.85rem,3vw,1.1rem);padding-right:3.6rem}
-.head .count{margin-left:auto;opacity:.65;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.head .count{margin-left:auto;opacity:.65;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{width:max(14vw,4rem);height:max(1.1vh,8px);border-radius:99px;background:var(--fg)}
 .lead.sub{font-size:clamp(1.5rem,7vw,3rem);margin-top:-.6rem}
 #s-rules .stage{justify-content:flex-start;padding-top:2.6rem}
@@ -115,13 +123,42 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
     <div class="kicker" id="startKicker">Ein Spiel für Begegnungen</div>
     <h1 class="title">Eile mit Weile</h1>
     <p class="lead sub">– andersrum</p>
-    <p class="lead" id="startLead">Wer auf jemanden trifft, schickt ihn nicht nach Hause, sondern macht ihm ein Kompliment.</p>
-    <div class="rounds" id="rounds" hidden><div class="kicker">Spielrunde wählen</div><div class="chips" id="setChips"></div><p class="ctx" id="setCtx"></p></div>
+    <p class="lead">Wer auf jemanden trifft, schickt ihn nicht nach Hause, sondern macht ihm ein Kompliment.</p>
     <p class="note" id="loadErr" hidden></p>
   </div>
   <div class="actions" style="margin-bottom:1.6rem">
-    <button class="btn" id="btnGo">Los geht’s →</button>
+    <button class="btn" id="btnChoose">Wähle dein Spielszenario →</button>
+  </div>
+  <div class="band"><i style="background:var(--c-wahrheit)"></i><i style="background:var(--c-pflicht)"></i><i style="background:var(--c-wahl)"></i><i style="background:var(--c-wechsel)"></i><i style="background:var(--c-begegnung)"></i></div>
+</section>
+
+<!-- SZENARIO -->
+<section class="screen" id="s-scen" hidden>
+  <div class="head"><span class="num">≡</span><span>Spielszenario</span><span class="count" id="scenCount"></span></div>
+  <div class="stage scenstage">
+    <div class="bar"></div>
+    <div class="big">Welche Runde spielt ihr?</div>
+    <div class="scenlist" id="scenList" role="listbox" aria-label="Spielszenarien"></div>
+  </div>
+  <div class="foot">
+    <button class="btn" id="btnScenGo" disabled>Los geht’s →</button>
+    <button class="btn ghost" data-back>← Zurück</button>
+  </div>
+</section>
+
+<!-- EINLEITUNG -->
+<section class="screen" id="s-intro" hidden>
+  <div class="logo"><span class="ph">ph</span><span class="gr">GR</span></div>
+  <div class="stage">
+    <div class="kicker" id="introKicker"></div>
+    <div class="bar"></div>
+    <div class="big" id="introText"></div>
+    <p class="note" id="introCtx"></p>
+  </div>
+  <div class="actions" style="margin-bottom:1.6rem">
+    <button class="btn" id="btnGo">Spiel starten →</button>
     <button class="btn alt" id="btnRules">Spielregeln</button>
+    <button class="btn ghost" id="btnChange">← Szenario wechseln</button>
   </div>
   <div class="band"><i style="background:var(--c-wahrheit)"></i><i style="background:var(--c-pflicht)"></i><i style="background:var(--c-wahl)"></i><i style="background:var(--c-wechsel)"></i><i style="background:var(--c-begegnung)"></i></div>
 </section>
@@ -142,7 +179,7 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
       <button class="tile t-begegnung dark wide" data-cat="begegnung"><span class="sym">♥</span><span id="begName">Begegnung</span></button>
     </div>
   </div>
-  <div class="foot"><button class="btn ghost" id="btnPlayRules">Regeln</button><button class="btn ghost" id="btnHome">← Start</button></div>
+  <div class="foot"><button class="btn ghost" id="btnPlayRules">Regeln</button><button class="btn ghost" id="btnHome">← Einleitung</button></div>
 </section>
 
 <!-- WAHL -->
@@ -198,7 +235,7 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const COL={start:['#c7d200','#2b2b2b'],play:['#c6c6c6','#1c1c1c'],wahrheit:['#23b2c6','#1c1c1c'],pflicht:['#ed6a69','#1c1c1c'],
-  wahl:['#fbb900','#1c1c1c'],wechsel:['#6169af','#ffffff'],begegnung:['#167a8c','#ffffff'],rules:['#3a3a3a','#ffffff']};
+  wahl:['#fbb900','#1c1c1c'],wechsel:['#6169af','#ffffff'],begegnung:['#167a8c','#ffffff'],rules:['#3a3a3a','#ffffff'],scen:['#167a8c','#ffffff'],intro:['#c7d200','#2b2b2b']};
 const META={wahrheit:{sym:'?',name:'Wahrheit'},pflicht:{sym:'!',name:'Pflicht'},wechsel:{sym:'⇄',name:'Wechsel'},begegnung:{sym:'♥',name:'Begegnung'}};
 let SET=null, decks={}, history=['start'];
 
@@ -250,41 +287,53 @@ function openCard(cat,push=true){lastCat=cat;const m=META[cat];const r=draw(cat)
 function bui(){const b=(SET&&SET.ui&&SET.ui.begegnung)||{};return {name:b.name||'Begegnung',kicker:b.kicker||'Kompliment – ein Satzanfang',
   note:b.note||'Sag es der Person, auf deren Feld du gelandet bist – oder einer Person in der Begegnungszone. Beide bekommen einen Punkt.'}}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const DEFAULT_LEAD=document.getElementById('startLead').textContent;
-let IDX=[];
-// Sets laden
+let IDX=[], picked=null;
 const params=new URLSearchParams(location.search);
 async function loadSet(id){const res=await fetch('sets/'+id+'.json',{cache:'no-store'});if(!res.ok)throw new Error(id);
-  SET=await res.json();decks={};$('#startLead').textContent=SET.lead||DEFAULT_LEAD;$('#setName').textContent=SET.title||'';
-  $('#begName').textContent=bui().name;store.set('emw-set',id);
-  const meta=IDX.find(s=>s.id===id);$('#setCtx').textContent=(meta&&meta.context)||SET.context||'';
-  $$('#setChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));}
-(async()=>{try{const idx=await (await fetch('sets/index.json',{cache:'no-store'})).json();
-    IDX=idx;const want=params.get('set')||store.get('emw-set');const first=(idx.find(s=>s.id===want)||idx[0]).id;
-    if(idx.length>1){$('#rounds').hidden=false;const box=$('#setChips');idx.forEach(s=>{const b=document.createElement('button');b.className='chip';b.dataset.id=s.id;b.textContent=s.title;
-      b.onclick=()=>{b.blur();loadSet(s.id).catch(()=>{})};box.appendChild(b)});}
-    await loadSet(first);}
-  catch(e){const el=$('#loadErr');el.hidden=false;el.textContent='Das Kartenset konnte nicht geladen werden. Bitte die Seite über den Link bzw. QR-Code öffnen (nicht als lokale Datei).';}})();
+  SET=await res.json();decks={};store.set('emw-set',id);
+  const meta=IDX.find(s=>s.id===id)||{};
+  $('#introKicker').textContent=SET.title||meta.title||'';
+  const it=$('#introText');it.textContent=SET.greeting||SET.lead||'';it.className='big'+(it.textContent.length>110?' xl':it.textContent.length>60?' l':'');
+  $('#introCtx').textContent=meta.context||SET.context||'';
+  $('#setName').textContent=SET.title||'';$('#begName').textContent=bui().name;}
+function pick(id){picked=id;$$('#scenList .scen').forEach(b=>{const on=b.dataset.id===id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#btnScenGo').disabled=!id;}
+function renderScen(){const box=$('#scenList');box.innerHTML='';
+  IDX.forEach((s,i)=>{const b=document.createElement('button');b.className='scen';b.dataset.id=s.id;b.setAttribute('role','option');
+    b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><span><b></b><i></i></span>`;
+    b.querySelector('b').textContent=s.title;b.querySelector('i').textContent=s.context||'';
+    b.onclick=()=>{b.blur();pick(s.id)};b.ondblclick=()=>$('#btnScenGo').click();box.appendChild(b)});
+  $('#scenCount').textContent=IDX.length+(IDX.length===1?' Szenario':' Szenarien');}
+async function goIntro(id){try{await loadSet(id);show('intro')}
+  catch(e){const el=$('#loadErr');el.hidden=false;el.textContent='Dieses Szenario konnte nicht geladen werden.';show('start',null,false);history=['start']}}
+(async()=>{try{IDX=await (await fetch('sets/index.json',{cache:'no-store'})).json();renderScen();
+    const want=params.get('set')||store.get('emw-set');if(IDX.find(s=>s.id===want))pick(want);
+    if(params.get('set')&&IDX.find(s=>s.id===params.get('set'))){history=['start','scen'];goIntro(params.get('set'))}}
+  catch(e){const el=$('#loadErr');el.hidden=false;el.textContent='Die Szenarien konnten nicht geladen werden. Bitte die Seite über den Link bzw. QR-Code öffnen (nicht als lokale Datei).';}})();
 
 // Bedienung
 let wake=null;async function keepAwake(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wake)keepAwake()});
+$('#btnChoose').onclick=e=>{e.currentTarget.blur();if(!IDX.length)return;
+  if(IDX.length===1){history=['start','scen'];goIntro(IDX[0].id);return}show('scen')};
+$('#btnScenGo').onclick=e=>{e.currentTarget.blur();if(picked)goIntro(picked)};
+$('#btnChange').onclick=e=>{e.currentTarget.blur();history=['start'];show('scen')};
 $('#btnGo').onclick=e=>{e.currentTarget.blur();if(!SET)return;keepAwake();show('play')};
 $('#btnRules').onclick=$('#btnPlayRules').onclick=e=>{e.currentTarget.blur();show('rules')};
-$('#btnHome').onclick=()=>{history=['start'];show('start',null,false)};
+$('#btnHome').onclick=()=>{history=['start','scen','intro'];show('intro',null,false)};
 $('#btnRoll').onclick=e=>{e.currentTarget.blur();roll()};
 $('#dice').onclick=roll;
 $$('.tile').forEach(t=>t.onclick=()=>{t.blur();const c=t.dataset.cat;if(c==='wahl')show('wahl');else openCard(c)});
 $$('[data-pick]').forEach(b=>b.onclick=()=>{b.blur();history.pop();openCard(b.dataset.pick)});
 $$('[data-back]').forEach(b=>b.onclick=()=>{b.blur();back()});
-$('#btnDone').onclick=e=>{e.currentTarget.blur();history=['start','play'];show('play',null,false)};
+$('#btnDone').onclick=e=>{e.currentTarget.blur();history=['start','scen','intro','play'];show('play',null,false)};
 $('#btnOther').onclick=e=>{e.currentTarget.blur();openCard(lastCat,false)};
 document.addEventListener('keydown',e=>{const cur=history[history.length-1];
   if(e.key==='f'||e.key==='F')toggleFs();
   else if(cur==='play'&&(e.key===' '||e.key==='Enter')){e.preventDefault();roll()}
   else if(cur==='card'&&(e.key==='Enter'||e.key==='ArrowRight')){$('#btnDone').click()}
   else if(e.key==='Escape'||e.key==='Backspace'){if(cur!=='start')back()}
-  else if(e.key==='Home'){$('#btnHome').click()}});
+  else if(e.key==='Home'){history=['start'];show('start',null,false)}});
 // Vollbild
 function toggleFs(){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
   else{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}}

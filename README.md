@@ -17,6 +17,6 @@ Das gedruckte Brett bleibt neutral. Die Inhalte kommen aus austauschbaren Karten
    Optional im Block `ui`: `tagPrefix` (Text vor dem Tag, z. B. `"SiKo "`) und `begegnung` mit `name`, `kicker` und `note`, um die Begegnung umzubenennen (z. B. «Mitnahme» statt Kompliment).
 3. Das Set in `sets/index.json` eintragen.
 
-Auf der Startseite wählt man die Spielrunde aus. Das Handy merkt sich die zuletzt gewählte Runde. Ein bestimmtes Set direkt öffnen: `…/eile-mit-weile/?set=mein-set`.
+Ablauf in der App: Startseite → «Wähle dein Spielszenario» (Liste aller Sets aus `sets/index.json`) → Einleitung mit der Begrüssung des Sets, Spielregeln und Startknopf → Spiel. Die Begrüssung ist das Feld `greeting` im Set (sonst `lead`). Das Handy merkt sich das zuletzt gewählte Szenario. Ein bestimmtes Set direkt öffnen (springt gleich zur Einleitung): `…/eile-mit-weile/?set=mein-set`.
 
 Der QR-Code auf dem Brett führt auf die Startseite ohne Parameter. So bleibt das Brett für alle Sets brauchbar.
