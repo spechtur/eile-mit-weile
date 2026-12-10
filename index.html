@@ -40,6 +40,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);
 .chip{font:800 .95rem var(--sans);text-transform:uppercase;letter-spacing:.08em;padding:.55em 1em;border:.14em solid var(--fg);
   border-radius:99px;background:transparent;color:var(--fg);cursor:pointer}
 .chip.on{background:var(--fg);color:var(--bg)}
+.rounds{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem}
+.rounds .chip{font-size:clamp(.9rem,3.6vw,1.1rem);padding:.7em 1.1em}
+.ctx{font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,3.6vw,1.2rem);opacity:.85}
 .band{position:fixed;left:0;right:0;bottom:0;height:max(8px,1.4vh);display:flex}
 .band i{flex:1}
 .num{border:.14em solid var(--fg);border-radius:.4em;padding:.15em .55em;letter-spacing:.06em;font-weight:800;display:inline-block;min-width:2.4em;text-align:center}
@@ -113,7 +116,7 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
     <h1 class="title">Eile mit Weile</h1>
     <p class="lead sub">– andersrum</p>
     <p class="lead" id="startLead">Wer auf jemanden trifft, schickt ihn nicht nach Hause, sondern macht ihm ein Kompliment.</p>
-    <div class="chips" id="setChips" hidden></div>
+    <div class="rounds" id="rounds" hidden><div class="kicker">Spielrunde wählen</div><div class="chips" id="setChips"></div><p class="ctx" id="setCtx"></p></div>
     <p class="note" id="loadErr" hidden></p>
   </div>
   <div class="actions" style="margin-bottom:1.6rem">
@@ -125,7 +128,7 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
 
 <!-- SPIEL -->
 <section class="screen" id="s-play" hidden>
-  <div class="head"><span class="num">⚂</span><span>Am Zug</span><span class="count" id="setName"></span></div>
+  <div class="head"><span class="num">⚂</span><span style="white-space:nowrap">Am Zug</span><span class="count" id="setName"></span></div>
   <div class="stage playstage">
     <div class="dice" id="dice"></div>
     <button class="btn" id="btnRoll" style="align-self:center;min-width:min(70vw,22rem)">Würfeln</button>
@@ -136,7 +139,7 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
       <button class="tile t-pflicht" data-cat="pflicht"><span class="sym">!</span>Pflicht</button>
       <button class="tile t-wahl" data-cat="wahl"><span class="sym">★</span>Wahl</button>
       <button class="tile t-wechsel dark" data-cat="wechsel"><span class="sym">⇄</span>Wechsel</button>
-      <button class="tile t-begegnung dark wide" data-cat="begegnung"><span class="sym">♥</span>Begegnung</button>
+      <button class="tile t-begegnung dark wide" data-cat="begegnung"><span class="sym">♥</span><span id="begName">Begegnung</span></button>
     </div>
   </div>
   <div class="foot"><button class="btn ghost" id="btnPlayRules">Regeln</button><button class="btn ghost" id="btnHome">← Start</button></div>
@@ -180,10 +183,10 @@ body.idle .fs{opacity:0;pointer-events:none} body.idle{cursor:none}
     <ol class="rules">
       <li><span class="num">01</span><span>Alle stellen ihre Figur auf ein <b>freies weisses Feld</b>. Es gibt keinen Start und kein Ziel.</span></li>
       <li><span class="num">02</span><span>Würfle mit <b>zwei Würfeln</b> und <b>wähle einen</b> davon. Gezogen wird im Uhrzeigersinn.</span></li>
-      <li><span class="num">03</span><span>Landest du auf einem Feld, auf dem schon jemand steht: <b>Begegnung!</b> Mach der Person ein Kompliment zu einem konkreten Moment. <b>Beide bekommen einen Punkt.</b> Das Symbol des Feldes entfällt.</span></li>
+      <li><span class="num">03</span><span>Landest du auf einem Feld, auf dem schon jemand steht: <b>Begegnung!</b> Tippe ♥ an: Die App zeigt einen Satzanfang für das, was du der Person sagst. <b>Beide bekommen einen Punkt.</b> Das Symbol des Feldes entfällt.</span></li>
       <li><span class="num">04</span><span>Sonst gilt das Symbol des Feldes: <b>? Wahrheit</b>, <b>! Pflicht</b>, <b>★ Wahl</b> (du wählst Wahrheit oder Pflicht) oder <b>⇄ Wechsel</b>. Tippe das Symbol hier an.</span></li>
       <li><span class="num">05</span><span><b>Treppe:</b> Kommst du am dunklen Feld ▼ am Ende eines Arms vorbei, darfst du die Treppe zur <b>Begegnungszone</b> in der Mitte nehmen. Überzählige Augen verfallen dort.</span></li>
-      <li><span class="num">06</span><span><b>Begegnungszone:</b> Steht dort schon jemand, wählst du eine Person und machst ihr ein Kompliment – beide bekommen einen Punkt. Im nächsten Zug verlässt du die Mitte über eine beliebige Treppe.</span></li>
+      <li><span class="num">06</span><span><b>Begegnungszone:</b> Steht dort schon jemand, wählst du eine Person, tippst ♥ an und sagst es ihr – beide bekommen einen Punkt. Im nächsten Zug verlässt du die Mitte über eine beliebige Treppe.</span></li>
       <li><span class="num">07</span><span><b>Wechsel:</b> Nimm Figur und Punktekarte und zieh im Uhrzeigersinn an den nächsten Tisch – aufs gleiche Feld. Stehen dort schon fünf? Dann ein Tisch weiter.</span></li>
       <li><span class="num">08</span><span>Gespielt wird, bis die Zeit um ist. Ein Handy pro Tisch reicht.</span></li>
     </ol>
@@ -234,24 +237,32 @@ function openCard(cat,push=true){lastCat=cat;const m=META[cat];const r=draw(cat)
   const k=$('#cKicker'),n=$('#cNote'),tg=$('#cTag'),tx=$('#cText');k.hidden=n.hidden=tg.hidden=true;tx.className='big';
   $('#btnOther').hidden=!(cat==='wahrheit'||cat==='pflicht');
   $('#cCount').textContent=r?`${r.pos} / ${r.total}`:'';
-  if(cat==='begegnung'){k.hidden=false;k.textContent='Kompliment – ein Satzanfang';tx.textContent=r?r.card.text:'';tx.classList.add('l');
-    n.hidden=false;n.textContent='Sag es der Person, auf deren Feld du gelandet bist – oder einer Person in der Begegnungszone. Beide bekommen einen Punkt.';}
+  if(cat==='begegnung'){const B=bui();$('#cCat').textContent=B.name;k.hidden=false;k.textContent=B.kicker;tx.textContent=r?r.card.text:'';tx.classList.add('l');
+    n.hidden=false;n.textContent=B.note;}
   else if(cat==='wechsel'){tx.textContent='Zieh im Uhrzeigersinn an den nächsten Tisch – aufs gleiche Feld.';tx.classList.add('l');
     n.hidden=false;n.textContent=(r?r.card.text+' ':'')+'Stehen dort schon fünf? Dann ein Tisch weiter.';}
   else{const t=r?r.card.text:'';tx.textContent=t;if(t.length>110)tx.classList.add('xl');else if(t.length>65)tx.classList.add('l');
-    if(r&&r.card.tag){tg.hidden=false;tg.textContent='SiKo '+r.card.tag;}}
+    if(r&&r.card.tag){tg.hidden=false;tg.textContent=((SET.ui&&SET.ui.tagPrefix)||'')+r.card.tag;}}
   tx.style.animation='none';void tx.offsetWidth;tx.style.animation='';
   if(push)show('card',cat);else paint(cat);}
 
+// Begegnung: Texte aus dem Set (mit Standard)
+function bui(){const b=(SET&&SET.ui&&SET.ui.begegnung)||{};return {name:b.name||'Begegnung',kicker:b.kicker||'Kompliment – ein Satzanfang',
+  note:b.note||'Sag es der Person, auf deren Feld du gelandet bist – oder einer Person in der Begegnungszone. Beide bekommen einen Punkt.'}}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEFAULT_LEAD=document.getElementById('startLead').textContent;
+let IDX=[];
 // Sets laden
 const params=new URLSearchParams(location.search);
 async function loadSet(id){const res=await fetch('sets/'+id+'.json',{cache:'no-store'});if(!res.ok)throw new Error(id);
-  SET=await res.json();decks={};$('#startLead').textContent=SET.lead||$('#startLead').textContent;$('#setName').textContent=SET.title||'';
+  SET=await res.json();decks={};$('#startLead').textContent=SET.lead||DEFAULT_LEAD;$('#setName').textContent=SET.title||'';
+  $('#begName').textContent=bui().name;store.set('emw-set',id);
+  const meta=IDX.find(s=>s.id===id);$('#setCtx').textContent=(meta&&meta.context)||SET.context||'';
   $$('#setChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));}
 (async()=>{try{const idx=await (await fetch('sets/index.json',{cache:'no-store'})).json();
-    const want=params.get('set');const first=(idx.find(s=>s.id===want)||idx[0]).id;
-    if(idx.length>1&&!want){const box=$('#setChips');box.hidden=false;idx.forEach(s=>{const b=document.createElement('button');b.className='chip';b.dataset.id=s.id;b.textContent=s.title;
-      b.onclick=()=>loadSet(s.id);box.appendChild(b)});}
+    IDX=idx;const want=params.get('set')||store.get('emw-set');const first=(idx.find(s=>s.id===want)||idx[0]).id;
+    if(idx.length>1){$('#rounds').hidden=false;const box=$('#setChips');idx.forEach(s=>{const b=document.createElement('button');b.className='chip';b.dataset.id=s.id;b.textContent=s.title;
+      b.onclick=()=>{b.blur();loadSet(s.id).catch(()=>{})};box.appendChild(b)});}
     await loadSet(first);}
   catch(e){const el=$('#loadErr');el.hidden=false;el.textContent='Das Kartenset konnte nicht geladen werden. Bitte die Seite über den Link bzw. QR-Code öffnen (nicht als lokale Datei).';}})();
 

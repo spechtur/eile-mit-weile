@@ -13,9 +13,10 @@ Das gedruckte Brett bleibt neutral. Die Inhalte kommen aus austauschbaren Karten
 ## Neues Set anlegen
 
 1. `sets/crew-weihnacht.json` kopieren und umbenennen, z. B. `sets/mein-set.json`.
-2. `id`, `title`, `lead` anpassen und die Karten in `wahrheit`, `pflicht`, `begegnung` und `wechsel` ersetzen. `tag` ist optional (z. B. eine SiKo-Nummer).
+2. `id`, `title`, `lead` anpassen und die Karten in `wahrheit`, `pflicht`, `begegnung` und `wechsel` ersetzen. `tag` ist optional (z. B. eine SiKo-Nummer oder «Prognose»).
+   Optional im Block `ui`: `tagPrefix` (Text vor dem Tag, z. B. `"SiKo "`) und `begegnung` mit `name`, `kicker` und `note`, um die Begegnung umzubenennen (z. B. «Mitnahme» statt Kompliment).
 3. Das Set in `sets/index.json` eintragen.
 
-Ein bestimmtes Set öffnen: `…/eile-mit-weile/?set=mein-set`. Ohne Parameter zeigt die Startseite bei mehreren Sets eine Auswahl.
+Auf der Startseite wählt man die Spielrunde aus. Das Handy merkt sich die zuletzt gewählte Runde. Ein bestimmtes Set direkt öffnen: `…/eile-mit-weile/?set=mein-set`.
 
 Der QR-Code auf dem Brett führt auf die Startseite ohne Parameter. So bleibt das Brett für alle Sets brauchbar.
