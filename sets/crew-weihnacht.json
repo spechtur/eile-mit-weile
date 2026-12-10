@@ -3,6 +3,7 @@
   "title": "Crew-Weihnacht",
   "lead": "Letzte Crew-Zeit vor Weihnachten: ein Semester SiKos, ein bisschen Unsinn und viele Komplimente.",
   "context": "EW Master SEK I – Crew-Zeit HS 2026",
+  "ui": { "tagPrefix": "SiKo " },
   "cards": {
     "wahrheit": [
       { "text": "Welche SiKo hast du zu Semesterbeginn am meisten unterschätzt?", "tag": "" },
