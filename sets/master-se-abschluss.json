@@ -1,0 +1,88 @@
+{
+  "id": "master-se-abschluss",
+  "title": "Master SE – Abschluss",
+  "lead": "Zwei Tage Digitalität und KI, eine letzte Runde: Rückblicke, Statements, Prognosen – und was ihr voneinander mitnehmt.",
+  "context": "Master Schulentwicklung – Block Kultur der Digitalität & KI, Dezember 2026",
+  "ui": {
+    "tagPrefix": "",
+    "begegnung": {
+      "name": "Mitnahme",
+      "kicker": "Mitnahme – ein Satzanfang",
+      "note": "Sag der Person, auf deren Feld du gelandet bist – oder einer Person in der Begegnungszone –, was du von ihr an deine Schule mitnimmst. Beide bekommen einen Punkt."
+    }
+  },
+  "cards": {
+    "wahrheit": [
+      { "text": "Wo hast du deine Schule im Vorbereitungsauftrag eingeordnet – und würdest du das nach diesen zwei Tagen noch einmal so tun?", "tag": "Rückblick" },
+      { "text": "Ganz ehrlich: Wie viel KI steckt in deinem Vorbereitungsauftrag?", "tag": "Rückblick" },
+      { "text": "Welches Gerät aus der Konvergenz-Collage vermisst du am wenigsten?", "tag": "Rückblick" },
+      { "text": "Welcher Moment in diesen zwei Tagen hat dich am meisten irritiert – im guten Sinn?", "tag": "Rückblick" },
+      { "text": "Welches Ereignis der Schule Seeblick kennst du aus deiner eigenen Schule am besten? Wie ist es ausgegangen?", "tag": "Rückblick" },
+      { "text": "In welchem Modus – Buchdruck, Digital oder KI – hast du am meisten gelernt? Und in welchem hast du dich am wohlsten gefühlt? Ist das derselbe?", "tag": "Rückblick" },
+      { "text": "Welcher Satz aus der Abendlesung ist bei dir hängen geblieben?", "tag": "Rückblick" },
+      { "text": "Hat sich deine Position bei der Gretchenfrage über Nacht bewegt? Wohin – und warum?", "tag": "Rückblick" },
+      { "text": "Die Gretchenfrage in einem Satz, ohne «es kommt darauf an»: Wie hast du’s mit der KI?", "tag": "Statement" },
+      { "text": "Verändert KI die Grammatik der Schule – oder nur ihre Oberfläche? Bezieh Stellung.", "tag": "Statement" },
+      { "text": "Welche Entscheidung der Schule Seeblick würdest du an deiner Schule nie durchbringen?", "tag": "Statement" },
+      { "text": "Handyverbot: richtig, falsch – oder die falsche Frage?", "tag": "Statement" },
+      { "text": "Welche Rolle sollte die Schulleitung beim Thema KI auf keinen Fall übernehmen?", "tag": "Statement" },
+      { "text": "Was an deiner Schule ist «Buchdruckkultur im digitalen Kostüm»?", "tag": "Statement" },
+      { "text": "Wer bremst an deiner Schule beim Thema KI – und hat damit vielleicht sogar recht?", "tag": "Statement" },
+      { "text": "Welche Aufgabe aus deinem Berufsalltag würdest du sofort an eine KI abgeben – und welche nie?", "tag": "Statement" },
+      { "text": "2035: Gibt es noch Zeugnisse mit Noten? Ja oder nein – und warum?", "tag": "Prognose" },
+      { "text": "Welche Rolle an deiner Schule verändert sich durch KI am stärksten?", "tag": "Prognose" },
+      { "text": "Worüber wird man 2035 lachen, das deine Schule heute ganz selbstverständlich tut?", "tag": "Prognose" },
+      { "text": "Gibt es 2035 noch Hausaufgaben? Wenn ja: Wie sehen sie aus?", "tag": "Prognose" },
+      { "text": "Was wird 2035 in der Schule am knappsten sein: Zeit, Aufmerksamkeit oder Vertrauen?", "tag": "Prognose" },
+      { "text": "Welchen Beruf gibt es 2035 an Schulen, den es heute noch nicht gibt?", "tag": "Prognose" },
+      { "text": "Wer macht 2035 die Lehrmittel an deiner Schule?", "tag": "Prognose" },
+      { "text": "Welches Gerät steckt 2035 im Schulranzen – falls es dann noch einen Schulranzen gibt?", "tag": "Prognose" }
+    ],
+    "pflicht": [
+      { "text": "Erkläre den Leitmedienwechsel in 30 Sekunden als Nachrichtensprecher:in.", "tag": "Abendlesung" },
+      { "text": "Fasse die Abendlesung in drei Sätzen zusammen – mit Kaminfeuerstimme.", "tag": "Abendlesung" },
+      { "text": "Lies einen Satz aus deinen Notizen dieser zwei Tage so feierlich vor, als stamme er aus einer Handschrift von 1450.", "tag": "Buchdruck" },
+      { "text": "Erkläre einem achtährigen Kind, was ein Leitmedium ist.", "tag": "" },
+      { "text": "Formuliere einen Leitsatz für die Schule Seeblick in höchstens zwölf Wörtern.", "tag": "Seeblick" },
+      { "text": "Spiel die Konferenz, an der das Handyverbot verkündet wird – 20 Sekunden, alle Rollen übernimmst du selbst.", "tag": "Seeblick" },
+      { "text": "Ein Erklärvideo deiner Schüler:innen geht viral. Gib in 20 Sekunden das Statement der Schulleitung ab.", "tag": "Seeblick" },
+      { "text": "Die Lernplattform hat dich algorithmisch eingestuft. Verkünde dem Tisch dein Ergebnis – und widersprich dir dann selbst.", "tag": "Seeblick" },
+      { "text": "Zeig mit deinem Stuhl, wo die KI an deiner Schule sitzt. Der Tisch deutet.", "tag": "KI-Modus" },
+      { "text": "Beschreibe die ideale Bestuhlung für das Lernen mit KI – nur mit den Händen, ohne ein Wort.", "tag": "KI-Modus" },
+      { "text": "Sag laut den Prompt, mit dem du deine Schule 2035 beschreiben lassen würdest. Der Tisch rät, was herauskommt.", "tag": "KI-Modus" },
+      { "text": "Antworte als KI auf die Frage «Braucht es in Zukunft noch Schulleitungen?» – 20 Sekunden, mit allen typischen Floskeln.", "tag": "KI-Modus" },
+      { "text": "Gib dem Tisch denselben Arbeitsauftrag zweimal: zuerst im Buchdruckmodus, dann im KI-Modus.", "tag": "" },
+      { "text": "Ordne deine Schule pantomimisch auf dem SAMR-Modell ein. Der Tisch rät die Stufe.", "tag": "Vorbereitungsauftrag" },
+      { "text": "Erkläre ein Modell aus dem Vorbereitungsauftrag – SAMR, ISAR, DigCompOrg oder Rolff – in 20 Sekunden ohne Fachbegriffe.", "tag": "Vorbereitungsauftrag" },
+      { "text": "Zeichne in die Luft, wie der Schulentwicklungsprozess an deiner Schule bisher verlaufen ist. Der Tisch kommentiert.", "tag": "" },
+      { "text": "Überzeuge den Tisch in 30 Sekunden, dass dein nächster Schritt (+1) der wichtigste im ganzen Raum ist.", "tag": "+1" },
+      { "text": "Sprich eine Mail an dein Kollegium in drei Sätzen: Was ändern wir ab Montag?", "tag": "+1" },
+      { "text": "Formuliere eine Regel zur KI-Nutzung an deiner Schule – so kurz, dass sie auf einen Post-it passt.", "tag": "+1" },
+      { "text": "Halte eine 20-Sekunden-Rede als Bildungsminister:in im Jahr 2035.", "tag": "2035" },
+      { "text": "Du bist die Schule Seeblick im Jahr 2035. Stell dich in drei Sätzen vor.", "tag": "2035" },
+      { "text": "Halte eine kurze Laudatio auf ein Gerät, das 2035 niemand mehr braucht.", "tag": "2035" },
+      { "text": "Verabschiede eine Gewohnheit deiner Schule, als wäre es eine Pensionierungsfeier.", "tag": "" },
+      { "text": "Moderiere 20 Sekunden lang den Wetterbericht zur digitalen Grosswetterlage an deiner Schule.", "tag": "" }
+    ],
+    "begegnung": [
+      { "text": "Das nehme ich von dir mit an meine Schule: …" },
+      { "text": "Dein Gedanke zu … hat mich weitergebracht." },
+      { "text": "Deine Schule würde ich gern einmal besuchen, weil …" },
+      { "text": "Für deinen nächsten Schritt (+1) gebe ich dir mit: …" },
+      { "text": "Bei Seeblick hast du etwas gesagt, das ich mir gemerkt habe: …" },
+      { "text": "Von dir habe ich in diesen zwei Tagen gelernt, dass …" },
+      { "text": "Eine Frage von dir, die ich mit nach Hause nehme: …" },
+      { "text": "Wenn ich am Montag an meiner Schule …, denke ich an dich." },
+      { "text": "Du hast mich davon überzeugt, dass …" },
+      { "text": "Mit dir würde ich gern einmal ein Projekt zu … machen." },
+      { "text": "Deine Haltung zur KI hat mich zum Nachdenken gebracht, weil …" },
+      { "text": "Was ich an deiner Art, Schule zu denken, schätze: …" }
+    ],
+    "wechsel": [
+      { "text": "Netzwerkeffekt! Nimm einen Gedanken vom alten Tisch mit und erzähl ihn am neuen." },
+      { "text": "Hospitation: Du besuchst die Nachbarschule. Stell dich dort in einem Satz vor – mit deiner Schule." },
+      { "text": "Schulwechsel! Nimm deine Punkte mit – und deinen nächsten Schritt (+1)." },
+      { "text": "Leitmedienwechsel im Kleinen: neuer Tisch, neue Kommunikation. Weiterziehen!" }
+    ]
+  }
+}
